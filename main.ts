@@ -804,7 +804,7 @@ function solveInstance(text: string, instanceNum: number): string {
   // Phase 2: simulated annealing. Step budget scales with puzzle size so
   // the whole set stays well inside the wall limit.
   const longSide = Math.max(w, h);
-  const stepsPerCycle = longSide <= 50 ? 300000 : 250000;
+  const stepsPerCycle = longSide <= 50 ? 200000 : 150000;
   const cycles = 2;
   const sa = solveAnnealing(
     w,
