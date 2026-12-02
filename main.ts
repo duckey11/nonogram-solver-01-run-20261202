@@ -758,7 +758,10 @@ function solveAnnealing(
       total += colCost[c];
     }
     best = total;
-    for (let k = 0; k < 12; k++) {
+    // Kick size scales with the board so a reheat actually moves a
+    // large puzzle instead of nudging a dozen cells out of thousands.
+    const kick = Math.max(12, Math.floor((w * h) / 100));
+    for (let k = 0; k < kick; k++) {
       const r = Math.floor(rng() * h);
       const c = Math.floor(rng() * w);
       grid[r * w + c] = grid[r * w + c] === 1 ? 2 : 1;
